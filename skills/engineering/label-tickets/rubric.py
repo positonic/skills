@@ -5,7 +5,8 @@ usage: rubric.py <page-id | path.md> [--out rubric.json]
 
 The rubric has one table per section (Pillars, Repo labels, Type labels,
 Topic labels, Labels to retire). Label tables have the label first and the
-id in backticks in the last column. Runs `exponential` with the inherited HOME.
+id in backticks in the last column. The Topic and Repo tables may have an
+"Implies" column that names a Pillar. Runs `exponential` with the inherited HOME.
 """
 import json, os, re, subprocess, sys
 
@@ -54,7 +55,7 @@ def parse(md):
             continue
         name = (TICK.findall(first) or [first])[0]
         entry = {'name': name, 'id': ids[0], 'use': row[1] if len(row) > 2 else ''}
-        if section == 'topic':
+        if section in ('topic', 'repo'):
             entry['implies'] = rec.get('implies', '').strip()
         if section == 'repo':
             entry['repos'] = re.findall(r'[\w.-]+', rec.get('repo', name).split('(')[0]) \

@@ -9,8 +9,8 @@ Open Tickets with a label gap in, clear-cut labels added, a "left for a human" l
 
 A **gap** is a ticket with no repo label, when the work touches code. A missing
 Pillar is not a gap on its own: the rule is "a Pillar when one fits". The sweep adds
-a Pillar when the rubric says one clearly applies (a topic label's "Implies"
-column) or the ticket's words put it in one Pillar's area.
+a Pillar when the rubric says one clearly applies (the "Implies" column of a
+topic or repo label) or the ticket's words put it in one Pillar's area.
 Open means every status except `DONE`, `DEPLOYED` and `ARCHIVED`.
 
 The defining constraint: **add only what is clear-cut, and never remove a label.**
@@ -62,7 +62,7 @@ about a minute for 500 tickets). It adds these labels by rule, with no judgement
 - a repo label when the PR URL or the body links to that repo on GitHub;
 - `bug` when the type is `BUG`;
 - the replacement for a retired label, when the rubric names exactly one;
-- the Pillar a topic label implies (the "Implies" column).
+- the Pillar a topic label or a repo label implies (the "Implies" column of either table).
 
 It prints how many tickets still have a gap. Zero → say so and stop.
 
@@ -95,7 +95,7 @@ python3 <skill-dir>/apply.py <scratch>/rubric.json <scratch>/todo.json <scratch>
 ```
 
 `apply.py` refuses on unjudged tickets or labels not in the rubric. It adds the
-Pillar a judged topic label implies. Read the report: a batch where most tickets
+Pillar a judged topic or repo label implies. Read the report: a batch where most tickets
 get the same Pillar is suspect. Re-judge it before you apply.
 
 To apply, run the same command without `--dry-run`. It adds each ticket's labels in

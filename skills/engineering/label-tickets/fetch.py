@@ -6,7 +6,7 @@ usage: fetch.py --workspace <ws> --product <product> --rubric <rubric.json>
 
 Open = every status except DONE, DEPLOYED, ARCHIVED. A gap = no repo label. A
 missing Pillar is not a gap on its own ("a Pillar when one fits"): the rules add
-the Pillar a topic label implies, and judges add one only when it fits. For each
+the Pillar a topic or repo label implies, and judges add one only when it fits. For each
 picked ticket it writes the current tags, the rule-based labels and the gaps.
 Runs `exponential` with the inherited HOME, so prefix this script the same way
 the repo prefixes its `exponential` calls.
@@ -75,7 +75,7 @@ for t in tickets:
         propose(bug, 'type is BUG')
     for x in have:
         propose(retire.get(x['name'].lower()), f'replaces retired label {x["name"]}')
-    for e in R['topic']:
+    for e in R['topic'] + R['repo']:
         if e['id'] in ids | set(add) and e.get('implies'):
             propose(by_name.get(e['implies'].lower()), f'implied by {e["name"]}')
 
