@@ -60,6 +60,10 @@ Work one ticket at a time, in dependency order, each in a **fresh session** (pas
 | Repo getting muddy | `/improve-codebase-architecture` — run weekly-ish |
 | Finished a session — worktree still on disk, ticket still in `QA` | `/cleanup` — tears down the worktree, promotes `QA` → `DONE` (gated on the PR actually having merged), and tells you whether you can close the tab. `--all` sweeps every stale worktree at once |
 | Quick design stress-test, no repo/artifacts | `/grill-me` (see FAQ for how it differs from `/grill-with-docs`) |
+| A diff or design you don't trust yet | `/interrogate` — sub-agents try to break it; only findings a rerun proves survive. Between `/implement` and `/ship-ticket` |
+| A small diff that could break something outside itself | `/blast-radius` — finds the one fact it's safe because of and proves it by running real code |
+| You keep correcting agents for the same mistake | `/correct` — makes each repeated mistake impossible at the highest level that works, and keeps the rule table |
+| A long session just ended and you learned things | `/reflect` — routes durable lessons to edits on the skills the session used; edits nothing until you approve |
 | Lost? | `/ask-matt` — describe your situation; it names the skill |
 
 ### If you know upstream's flow
