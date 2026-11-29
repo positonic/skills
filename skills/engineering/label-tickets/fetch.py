@@ -86,7 +86,7 @@ for t in tickets:
     counts['with_gap'] += 1
     has_pillar = bool(after & (pillar_ids | ({process['id']} if process else set())))
     todo.append({'id': t['id'], 'n': t['number'], 'type': t['type'], 'status': t['status'],
-                 'title': t['title'], 'body': (t.get('body') or '')[:2000],
+                 'title': t['title'], 'body': t.get('body') or '',
                  'epic': (t.get('epic') or {}).get('name'), 'feature': (t.get('feature') or {}).get('name'),
                  'current': have, 'rule_adds': list(add.values()), 'gaps': gaps,
                  'has_pillar': has_pillar})
