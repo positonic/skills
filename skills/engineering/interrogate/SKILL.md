@@ -12,7 +12,7 @@ Adversaries try to break a change or a design. A finding survives only when a ru
 
 ## 1. Frame
 
-**Scope** is what the user names. Otherwise it is the branch diff from its merge base with the **featureBase** in `docs/agents/git-flow.md` (`main` when the file is absent), through the working tree. Confirm the diff is non-empty before spawning anything.
+**Scope** is what the user names: a diff, or a design or plan that has no code yet. Otherwise it is the branch diff from its merge base with the **featureBase** in `docs/agents/git-flow.md` (`main` when the file is absent), through the working tree. For a diff scope, confirm the diff is non-empty before spawning anything; a design scope needs no diff.
 
 **Intent** is a restatement, in your own words, of what the change is meant to do. Take it from the best source available:
 
