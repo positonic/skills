@@ -194,6 +194,9 @@ Skills I use daily for code work.
 - **[to-robo-prd](./skills/engineering/to-robo-prd/SKILL.md)** — Append the Agent PRD (implementation detail, scope map, tracer bullets) to the bottom of a feature's PRD page.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** — Turn a feature's Agent PRD into few tickets (default one per scope) with the vertical-slice steps as ordered actions.
 - **[implement](./skills/engineering/implement/SKILL.md)** — Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
+- **[interrogate](./skills/engineering/interrogate/SKILL.md)** — Adversarial review of a diff or design: several sub-agents try to break it, and only findings a rerun proves survive. Reports, never fixes. Ported from [pstack](https://github.com/cursor/plugins/tree/main/pstack).
+- **[correct](./skills/engineering/correct/SKILL.md)** — Find the mistakes agents keep repeating in this repo and make each impossible — architecture first, then types, then a lint whose error names the fix, then a test, docs last. Ported from [pstack](https://github.com/cursor/plugins/tree/main/pstack).
+- **[reflect](./skills/engineering/reflect/SKILL.md)** — Mine this conversation for durable learnings and route each to a concrete edit on a skill the session used; nothing is edited before you approve. Ported from [pstack](https://github.com/cursor/plugins/tree/main/pstack).
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)** — Plan a huge chunk of work, more than one agent session can hold, as a shared map of investigation tickets on the issue tracker — resolve them one at a time until the way to the destination is clear.
 
 **Model-invoked**
@@ -215,6 +218,7 @@ Skills I use daily for code work.
 - **[setup-git-flow](./skills/engineering/setup-git-flow/SKILL.md)** — Detect this repo's branching model and persist the resulting Promotion chain to `docs/agents/git-flow.md` so `/ship-ticket` and `/setup-merge-hook` know the featureBase and deploy trigger.
 - **[setup-merge-hook](./skills/engineering/setup-merge-hook/SKILL.md)** — Scaffold the GitHub Action that reacts to a merge into the deploy trigger: promote Exponential Tickets from `QA` to `DONE`, tick the merged scope's feature requirements as met, or both.
 - **[code-review](./skills/engineering/code-review/SKILL.md)** — Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/PRD?), run as parallel sub-agents so neither pollutes the other.
+- **[blast-radius](./skills/engineering/blast-radius/SKILL.md)** — Find what a small-looking change could break beyond its diff, and prove the one fact it is safe because of by running real code. Ported from [pstack](https://github.com/cursor/plugins/tree/main/pstack).
 - **[resolving-merge-conflicts](./skills/engineering/resolving-merge-conflicts/SKILL.md)** — Work through an in-progress git merge or rebase conflict hunk by hunk, resolving by intent traced to each side's primary source, then finish the operation — never `--abort`.
 
 ### Productivity

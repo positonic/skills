@@ -31,6 +31,13 @@ Keep steps 1–3 in **one unbroken context window** — don't compact or clear u
 
 The limit on this is the **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**: the window (~120k tokens on state-of-the-art models) within which the model still reasons sharply. If a session approaches it before `/to-tickets`, don't push on degraded — `/handoff` and continue in a fresh thread.
 
+### Adversarial verification
+
+Two skills, ported from Lauren Tan's pstack, that sit between `/implement` and `/ship-ticket` for a change you don't trust yet. `/code-review` asks whether the diff follows the standards and matches the spec; these ask whether it can be made to *fail*, and only a run counts as proof.
+
+- **`/interrogate`** — several sub-agents, each in its own worktree, try to break the diff (or a design, before `/to-tickets` cuts it). A finding survives only when rerunning its command reproduces the failure. Reports, never fixes; offers `/to-bug` to file each finding or `/tdd` to fix it with the repro as the red test.
+- **`/blast-radius`** — for the small diff that could break something *outside* the diff. It finds the one fact the change is safe because of and proves it by running real code, saying which rung of the certainty ladder it reached. Model-invoked, so `/code-review` can reach for it too.
+
 ## On-ramps
 
 A starting situation that generates work, then merges onto the main flow.
@@ -56,6 +63,8 @@ Not feature work — upkeep.
 - **`/improve-codebase-architecture`** — run whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
 - **`/cleanup`** — upkeep of the *desk*, not the codebase, and the last step of a session. After work merges, its worktree stays on disk and its Ticket stays in `QA`; this tears down both, but only where GitHub confirms the PR actually merged. It ends with the **all-clear**: an explicit "nothing left in flight, close the tab" — or the list of what still wants you. What it declines to touch — a dirty worktree, a `QA` Ticket whose PR is still open — is the point. `/ship-this` and `/ship-ticket` hand off to it automatically once a merge is real; reach for it by hand when `QA` has become a graveyard, or with `--all` to sweep every stale worktree at once. Where a repo has `/setup-merge-hook` wired, the Ticket half happens on every merge and you only need this for the worktrees and the verdict.
 
+- **`/correct`** — when you keep correcting agents for the same mistake. It mines commits, reverts, and review comments for mistake *classes*, then makes each impossible at the highest level that works — architecture, then types, then a lint whose error names the fix, then a test, docs last — proving each check fails on a real past mistake. It keeps a rule table in the agent instruction file pairing each rule with what enforces it.
+
 ## Vocabulary underneath
 
 Two model-invoked references that run *beneath* the other skills — each the single source of truth for its vocabulary. Reach for them directly when the **words**, not the process, are the problem; or let the skills above pull them in.
@@ -77,6 +86,7 @@ Off the main flow entirely.
 - **`/research`** — delegate reading legwork to a **background agent**: it investigates a question against **primary sources**, then leaves a cited Markdown file in the repo. Keep working while it reads. The file it produces is something to take *into* the main flow at `/grill-with-docs` — research feeds the thinking, it doesn't replace it.
 - **`/teach`** — learn a concept over multiple sessions, using the current directory as a stateful workspace.
 - **`/writing-great-skills`** — reference for writing and editing skills well.
+- **`/reflect`** — at the end of a long session, mine the transcript for lessons that will still hold in six months and route each to an edit on a skill the session used. It presents Accepted, Rejected, and a Backlog of what should become a check (that's `/correct`'s job) and edits nothing until you approve.
 
 ## Precondition
 

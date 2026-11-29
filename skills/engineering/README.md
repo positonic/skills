@@ -15,6 +15,9 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[to-robo-prd](./to-robo-prd/SKILL.md)** — Append the Agent PRD (implementation detail, scope map, tracer bullets) to the bottom of a feature's PRD page.
 - **[to-tickets](./to-tickets/SKILL.md)** — Turn a feature's Agent PRD into few tickets (default one per scope) with the vertical-slice steps as ordered actions.
 - **[implement](./implement/SKILL.md)** — Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
+- **[interrogate](./interrogate/SKILL.md)** — Adversarial review of a diff or design: several sub-agents try to break it, and only findings a rerun proves survive. Reports, never fixes. Ported from pstack.
+- **[correct](./correct/SKILL.md)** — Find the mistakes agents keep repeating in this repo and make each impossible — architecture first, then types, then a lint whose error names the fix, then a test, docs last. Ported from pstack.
+- **[reflect](./reflect/SKILL.md)** — Mine this conversation for durable learnings and route each to a concrete edit on a skill the session used; nothing is edited before you approve. Ported from pstack.
 - **[wayfinder](./wayfinder/SKILL.md)** — Plan a huge chunk of work — more than one agent session can hold — as a shared map of decision tickets on the issue tracker, resolved one at a time until the way to the destination is clear.
 
 ## Model-invoked
@@ -39,4 +42,5 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 - **[setup-git-flow](./setup-git-flow/SKILL.md)** — Detect this repo's branching model and persist the resulting Promotion chain to `docs/agents/git-flow.md`.
 - **[setup-merge-hook](./setup-merge-hook/SKILL.md)** — Scaffold the GitHub Action that promotes Exponential Tickets to `DONE` and/or ticks the merged scope's feature requirements, on merge to the deploy trigger.
 - **[code-review](./code-review/SKILL.md)** — Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/PRD?), run as parallel sub-agents.
+- **[blast-radius](./blast-radius/SKILL.md)** — Find what a small-looking change could break beyond its diff, and prove the one fact it is safe because of by running real code. Ported from pstack.
 - **[resolving-merge-conflicts](./resolving-merge-conflicts/SKILL.md)** — Work through an in-progress git merge or rebase conflict hunk by hunk, resolving by intent traced to each side's primary source, then finish the operation — never `--abort`.
