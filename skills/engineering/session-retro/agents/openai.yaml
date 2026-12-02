@@ -1,0 +1,5 @@
+interface:
+  display_name: "Session retro"
+  short_description: "Suggest environment fixes from a hard coding session."
+policy:
+  allow_implicit_invocation: false

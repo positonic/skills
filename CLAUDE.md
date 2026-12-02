@@ -29,6 +29,8 @@ This fork keeps its own planning-suite names: `/to-prd` (two-zone PRD pages), `/
 
 Upstream's `setup-matt-pocock-skills` is renamed **`setup-syntro-skills`** here (same behaviour, Exponential-aware). When syncing upstream, apply upstream's changes to that skill onto `skills/engineering/setup-syntro-skills/` and re-run the rename substitution on any new references.
 
+Upstream's `retro` is renamed **`session-retro`** here, because gstack installs its own `/retro` into `~/.claude/skills` and `scripts/link-skills.sh` deletes any real folder with the same name. When syncing upstream, apply upstream's changes to `skills/engineering/retro/` onto `skills/engineering/session-retro/` and `docs/engineering/retro.md` onto `docs/engineering/session-retro.md`. It loads `writing-great-skills` until this fork takes upstream's rename to `writing-for-agents`.
+
 The `docs/engineering/` and `docs/productivity/` pages are vendored from upstream and may reference upstream skill names (`to-spec`, the tracker-agnostic `to-tickets`); don't treat them as this fork's canon — `EXPONENTIAL-TEAM.md` is the team-facing guide. Fork-specific skills don't have docs pages.
 
 ## Agent skills
