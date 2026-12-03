@@ -24,12 +24,21 @@ expect deny  "$(guard 'cd x && exponential pages get 1')" "unprefixed after && i
 expect allow "$(guard 'echo "see the exponential docs"')" "mention inside text passes"
 expect allow "$(guard 'git commit -m "fix `exponential` guard"')" "mention in backticks passes"
 expect deny  "$(guard 'exponential decisions confirm --id 1')" "confirm without consent is blocked"
+expect deny  "$(guard 'CI=1 exponential tickets list')" "env assignment before the call is blocked"
+expect deny  "$(guard 'HOME="$HOME" exponential tickets list')" "HOME set to the person's home is blocked"
+expect deny  "$(guard 'env CI=1 exponential tickets list')" "env-prefixed call is blocked"
+expect allow "$(guard "CI=1 HOME=$tmp/agent exponential tickets list")" "assignment plus agent HOME passes"
+expect deny  "$(guard "HOME=$tmp/agent HOME=/x exponential tickets list")" "later HOME= overrides the agent home"
 
 # Consent: a plain yes after the grilling question opens a 15-minute window.
 transcript="$tmp/t.jsonl"
 jq -cn '{type:"assistant",message:{content:[{type:"text",text:"Record these as your decisions in Exponential?"}]}}' > "$transcript"
 consent() { jq -cn --arg p "$1" --arg t "$transcript" '{session_id:"s1",prompt:$p,transcript_path:$t}' |
   HOME="$tmp/home" EXPONENTIAL_AGENT_HOME="$tmp/agent" bash "$here/exponential-decision-consent.sh"; }
+jq -cn '{type:"assistant",message:{content:[{type:"text",text:"Record these as your decisions in Exponential?\n\nOr shall I delete the branch?"}]}}' > "$transcript"
+consent "yes"
+expect deny  "$(guard 'exponential decisions confirm --id 1')" "question not last opens no window"
+jq -cn '{type:"assistant",message:{content:[{type:"text",text:"Record these as your decisions in Exponential?"}]}}' > "$transcript"
 consent "yes but change D-0028"
 expect deny  "$(guard 'exponential decisions confirm --id 1')" "hedged yes opens no window"
 consent "yes"

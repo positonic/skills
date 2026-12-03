@@ -31,6 +31,9 @@ for l in open(sys.argv[1]):
         p=[c.get("text","") for c in (e.get("message") or {}).get("content") or [] if isinstance(c,dict) and c.get("type")=="text"]
         if p: t="\n".join(p)
 print(t)' "$transcript")
-grep -q "Record these as your decisions in Exponential?" <<<"$last" || exit 0
+# The question must be the message's last line, so a yes to some other
+# question that merely mentions it opens no window.
+last_line=$(sed -E '/^[[:space:]]*$/d' <<<"$last" | tail -n 1)
+grep -q "Record these as your decisions in Exponential?" <<<"$last_line" || exit 0
 mkdir -p "$(dirname "$CONSENT_FILE")"
 printf '%s %s\n' "$session" "$(date +%s)" > "$CONSENT_FILE"
