@@ -18,6 +18,7 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[interrogate](./interrogate/SKILL.md)** — Adversarial review of a diff or design: several sub-agents try to break it, and only findings a rerun proves survive. Reports, never fixes. Ported from pstack.
 - **[correct](./correct/SKILL.md)** — Find the mistakes agents keep repeating in this repo and make each impossible — architecture first, then types, then a lint whose error names the fix, then a test, docs last. Ported from pstack.
 - **[reflect](./reflect/SKILL.md)** — Mine this conversation for durable learnings and route each to a concrete edit on a skill the session used; nothing is edited before you approve. Ported from pstack.
+- **[session-retro](./session-retro/SKILL.md)** — Retrospective on a hard coding session: suggests fixes to the agent's environment (navigation pointers, checks, coding standards, tool economy, information access), most severe first. Proposes only. Upstream's `retro`, renamed.
 - **[wayfinder](./wayfinder/SKILL.md)** — Plan a huge chunk of work — more than one agent session can hold — as a shared map of decision tickets on the issue tracker, resolved one at a time until the way to the destination is clear.
 
 ## Model-invoked

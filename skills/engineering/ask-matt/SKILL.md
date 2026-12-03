@@ -87,6 +87,7 @@ Off the main flow entirely.
 - **`/teach`** — learn a concept over multiple sessions, using the current directory as a stateful workspace.
 - **`/writing-great-skills`** — reference for writing and editing skills well.
 - **`/reflect`** — at the end of a long session, mine the transcript for lessons that will still hold in six months and route each to an edit on a skill the session used. It presents Accepted, Rejected, and a Backlog of what should become a check (that's `/correct`'s job) and edits nothing until you approve.
+- **`/session-retro`** — after a session that was harder than it should have been, review how the agent worked and propose fixes to its *environment*: a navigation pointer, an automated check, a coding standard for `/code-review`, a cheaper tool, wider read access, or a pruned `AGENTS.md`. Where `/reflect` edits the skills a session used, this edits the repo around the agent; it hands skill edits to `/reflect` and repeated mechanical mistakes to `/correct`.
 
 ## Precondition
 

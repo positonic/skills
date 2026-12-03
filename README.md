@@ -197,6 +197,7 @@ Skills I use daily for code work.
 - **[interrogate](./skills/engineering/interrogate/SKILL.md)** — Adversarial review of a diff or design: several sub-agents try to break it, and only findings a rerun proves survive. Reports, never fixes. Ported from [pstack](https://github.com/cursor/plugins/tree/main/pstack).
 - **[correct](./skills/engineering/correct/SKILL.md)** — Find the mistakes agents keep repeating in this repo and make each impossible — architecture first, then types, then a lint whose error names the fix, then a test, docs last. Ported from [pstack](https://github.com/cursor/plugins/tree/main/pstack).
 - **[reflect](./skills/engineering/reflect/SKILL.md)** — Mine this conversation for durable learnings and route each to a concrete edit on a skill the session used; nothing is edited before you approve. Ported from [pstack](https://github.com/cursor/plugins/tree/main/pstack).
+- **[session-retro](./skills/engineering/session-retro/SKILL.md)** — Retrospective on a coding session that was harder than it should have been: suggests fixes to the agent's environment (navigation pointers, checks, coding standards, tool economy, information access), most severe first. Proposes only. Ported from upstream `retro`, renamed so it does not clash with gstack's `/retro`.
 - **[wayfinder](./skills/engineering/wayfinder/SKILL.md)** — Plan a huge chunk of work, more than one agent session can hold, as a shared map of investigation tickets on the issue tracker — resolve them one at a time until the way to the destination is clear.
 
 **Model-invoked**
