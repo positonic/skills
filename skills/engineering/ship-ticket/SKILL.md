@@ -144,6 +144,14 @@ gh pr view --json url,body,isDraft,baseRefName 2>/dev/null
   - The acceptance-criteria list comes from parsing `- [ ]` lines under the Ticket's "Acceptance criteria" heading. If the Ticket body doesn't have one, drop the section.
   - The Exponential URL: if `exponential` config exposes a base URL (e.g. `https://app.exponential.im`), build `<base>/tickets/<cuid>`. If unknown, omit the link.
 
+- **Follow the repo's PR template.** `gh pr create --body` skips the template, so apply it yourself. Look for it on the base branch at `.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `docs/pull_request_template.md` or `pull_request_template.md` (any case).
+  - If it exists, the body keeps every `##` heading of the template, in the template's order. Put the sections above into the template's matching headings; add any heading the template lacks after them.
+  - Fill every section. Read the HTML comments in the template: they say what a section needs and which sections CI checks.
+  - A section that says "None" when nothing applies (for example `## Manual deploy steps`) gets exactly `None` on its own line. Do not add a reason that names an environment (`dev`, `prod`, `staging`): a check reads that as a step. If there is a manual step, write it as the template says: its command, one checkbox per environment, and a ticket for the prod step.
+  - Keep the attribution footer as the last line, after every section.
+  - When a PR already exists and its body lacks a template section, add the section with `gh pr edit --body-file`.
+  - If a CI check fails on the PR body, fix the body, not the check.
+
 - Open ready-for-review unless `--skip-checks` was used:
 
   ```bash
