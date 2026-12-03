@@ -1,5 +1,11 @@
 # mattpocock-skills
 
+## 2.4.0
+
+### Minor Changes
+
+- [#28](https://github.com/positonic/skills/pull/28) [`4bbe82f`](https://github.com/positonic/skills/commit/4bbe82f3c32c4f814f3431d5d211281b257a5340) Thanks [@positonic](https://github.com/positonic)! - New `/session-retro` skill, ported from upstream's `retro`. Run it after a session that was harder than it should have been. It reads the session's record and proposes fixes to the agent's environment, most severe first: a navigation pointer, an automated check, a coding standard for `/code-review`, a cheaper tool, wider read access, or a shorter `AGENTS.md`. It proposes only. It hands skill edits to `/reflect` and repeated mechanical mistakes to `/correct`. It is renamed so it does not clash with gstack's `/retro`.
+
 ## 2.3.0
 
 ### Minor Changes
