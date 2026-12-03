@@ -47,6 +47,8 @@ Work one ticket at a time, in dependency order, each in a **fresh session** (pas
 
 **Stacking** (exception, for tightly-coupled tickets that shouldn't be reviewed separately): stay on the branch, `/start-ticket` the next ticket, work it, `/ship-ticket` again — it appends to the same PR.
 
+**Orchestrated** (optional, for a feature with several tickets): in a fresh session, run **`/orchestrate-feature <feature> --from build`**. It does steps 1–3 for you with one fresh agent per unblocked ticket, each in its own worktree, and runs the next wave once the blockers merge. Each ticket still gets its own branch and PR. Pass `--merge` to let `/ship-ticket` merge each PR so the waves chain without you.
+
 ### Situational skills — reach for when needed
 
 | Situation | Command |
