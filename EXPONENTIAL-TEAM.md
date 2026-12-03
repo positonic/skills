@@ -122,6 +122,13 @@ claude plugin install syntro-skills@syntrofi
 
 (Or the `/plugin` slash commands in a `claude` CLI session, or the **Manage Plugins** UI in the VSCode extension.) One-time; when we bump the plugin version on `main`, your install updates itself. Ships only the promoted skill set — no in-progress drafts. Don't combine with Mode A — you'd get every skill twice.
 
+Mode B also installs two **hooks** (in `hooks/`). They do nothing until you install an agent token (see below):
+
+- **Identity guard** (before each Bash command): blocks an `exponential` call without the `HOME=<agent home>` prefix. Without the prefix the CLI runs as your personal account, and what it writes is attributed to you, not to the agent.
+- **Decision consent** (when you send a message): after you type a plain "yes" to the grilling question "Record these as your decisions in Exponential?", your own `exponential decisions confirm` passes in that session for 15 minutes.
+
+The agent home defaults to `~/.config/agent-homes/claude`; set `EXPONENTIAL_AGENT_HOME` to use another. Run `bash hooks/test.sh` after changing a hook. Modes A and C do not install the hooks: copy `hooks/hooks.json` into your own `~/.claude/settings.json` if you want them. Hooks stop an agent's mistake, not a person: anyone can turn them off in their own settings. Codex has no matching hook, so Codex users check `exponential auth whoami` before a write.
+
 **Mode C — per-project copies (cherry-picking a subset):**
 
 ```bash
