@@ -77,7 +77,7 @@ Matt's canonical chain is `grill-with-docs → to-spec → to-tickets → implem
 | `to-tickets` | `/to-tickets` (ours) | He cuts many thin tickets; we cut **one ticket per scope** with the slices as ordered actions — fewer PRs, a backlog humans can read. |
 | `implement` | `/start-ticket` → `/implement` → `/ship-ticket` | Same build skill, bracketed by the Exponential ticket lifecycle. His flow ends at commit; ours continues to `QA` → merge → auto-`DONE`. |
 | `code-review` | `/code-review` | Identical (it also runs inside `/implement` before each commit). |
-| `setup-matt-pocock-skills` | `/setup-syntro-skills` | Renamed; same job, Exponential-aware. |
+| `setup-syntro-skills` | `/setup-syntro-skills` | Renamed; same job, Exponential-aware. |
 
 ## One-time setup
 
@@ -271,7 +271,7 @@ Both run a one-question-at-a-time interview to stress-test a plan. The differenc
 
 You need a Mode A install (clone + symlinks) — your edits take effect in the next session, no reinstall. The flow:
 
-1. **Edit an existing skill** at `skills/<bucket>/<name>/SKILL.md`, or **create a new one** with the help of `/writing-great-skills` (the discipline for writing skills that steer well).
+1. **Edit an existing skill** at `skills/<bucket>/<name>/SKILL.md`, or **create a new one** with the help of `/writing-for-agents` (the discipline for writing skills that steer well).
 
 2. **Choose the right bucket** for new skills:
    - `skills/engineering/` — daily code work
