@@ -113,6 +113,11 @@ List each created ticket with CUID, shortId, scope, action count, and dependency
 
 ### 6. Emit a clean-context execution prompt
 
+Before the code block, give the human the two ways to build, in one short paragraph each:
+
+- **Orchestrated**: in a fresh session, `/orchestrate-feature <feature-cuid> --from build`. One fresh agent per unblocked ticket, each in its own worktree, in waves as blockers merge. Use it when the feature has more than one ticket.
+- **By hand**: paste the prompt below into a fresh session.
+
 End with a fenced code block containing a self-contained prompt for a fresh session. Include the feature CUID, the product slug, and the ticket table (CUID, shortId, title, scope, status, HITL/AFK, blocked-by). The working rules differ from /to-expo's - one PR per ticket, commit per action:
 
 <execution-prompt-template>

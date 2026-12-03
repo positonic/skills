@@ -38,12 +38,16 @@ Phase 2 gets the strongest model because every claim it writes is verified again
 
 `/to-tickets` ends by quizzing the human on the cut; relay that quiz like any other question. Once the tickets are published, present the **fan-out plan** — every ticket that is `READY_TO_PLAN`, AFK, and unblocked, with its branch and the worktree it will get — and wait for a yes. This is the one gate the skill adds itself: the build is the expensive half.
 
+### Before the first wave: one exploration agent
+
+When the tickets touch code the PRD names only loosely, spawn one **exploration agent** before the first wave. Its brief: the feature CUID, the PRD page id, and the ticket CUIDs. It reads the code and docs the tickets need and saves its findings as Markdown in a notes folder outside the repo (`$TMPDIR/<feature-cuid>-notes/`), then returns the folder path. Every build brief points at that folder, so each build agent starts on implementation instead of exploring again. Skip it when the Agent PRD already names the modules and prior art each ticket needs.
+
 ### The build, in waves
 
 A **wave** is every ticket whose blockers are all merged. Merged is evidence, not inference: the blocker's ticket is `DONE`, or its linked PR reports `MERGED` from `gh pr view`. `QA` is not merged, and neither is a queued auto-merge. For each ticket in the wave, in parallel:
 
 - Spawn an agent **in its own worktree**, fresh context, on the build model, off a clean featureBase (`docs/agents/git-flow.md`, default `main`).
-- Its brief is the execution prompt `/to-tickets` emitted, narrowed to this one ticket: `start-ticket` first, then the actions in numbered order, each worked by the `implement` skill file (`/tdd` at the agreed seams, typecheck), one commit per action, each action marked `COMPLETED` as it lands, then `/code-review` once over the branch, then `ship-ticket` — with `--merge` only if the human passed `--merge` to you. Resolve the three skills by installed name as in step 1.
+- Its brief is the execution prompt `/to-tickets` emitted, narrowed to this one ticket, plus the notes folder if there is one. Point at the PRD page, tickets and notes by id or path; don't copy them into the brief. The brief runs: `start-ticket` first, then the actions in numbered order, each worked by the `implement` skill file (`/tdd` at the agreed seams, typecheck), one commit per action, each action marked `COMPLETED` as it lands, then `/code-review` once over the branch, then `ship-ticket` — with `--merge` only if the human passed `--merge` to you. Resolve the three skills by installed name as in step 1.
 - The AFK rule applies. A `NEEDS_REFINEMENT` or HITL ticket, and any action that turns out wrong as written, comes back as a question — never a guess.
 
 When the wave returns, report per ticket: PR URL, ticket status, and anything that bounced. Then:
