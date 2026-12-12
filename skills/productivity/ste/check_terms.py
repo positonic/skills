@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 POINTER = re.compile(r"\*\*Terms file\*\*:?\s*`([^`]+)`")
+FENCED = re.compile(r"^\s*(`{3,}|~{3,}).*?^\s*\1", re.M | re.S)
 REMOTE = re.compile(r"^([\w.-]+/[\w.-]+):(.+)$")
 ABBREVIATION = re.compile(r"\b(e\.g|i\.e|etc|vs|approx|no|fig)\.", re.I)
 
@@ -136,7 +137,8 @@ def load_terms(repo, explicit):
         target = explicit
     else:
         pointer = Path(repo) / "docs/agents/domain.md"
-        match = POINTER.search(pointer.read_text(encoding="utf-8")) if pointer.is_file() else None
+        # A fenced pointer is an example, such as the one in the setup template.
+        match = POINTER.search(FENCED.sub("", pointer.read_text(encoding="utf-8"))) if pointer.is_file() else None
         if not match:
             return None, None
         target = match.group(1)

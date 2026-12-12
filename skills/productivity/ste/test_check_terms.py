@@ -94,6 +94,13 @@ class Main(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("only sentence length", out)
 
+    def test_a_fenced_pointer_is_only_an_example(self):
+        example = "```\n- **Terms file**: `<owner>/<repo>:terms/<team>.md`\n```\n"
+        code, out = self.run_main(example, "word " * 30)
+        self.assertEqual(code, 1)
+        self.assertIn("30 words", out)
+        self.assertIn("gone.md", self.run_main(example + "- **Terms file**: `gone.md`")[1])
+
     def test_a_missing_terms_file_is_an_error_not_a_pass(self):
         self.assertEqual(self.run_main("- **Terms file**: `gone.md`")[0], 2)
 
