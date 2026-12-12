@@ -29,9 +29,9 @@ git rev-parse --show-toplevel
 Then read `<root>/docs/agents/issue-tracker.md` and parse the coordinate lines. Real files in the wild carry all three of these shapes, so take the **first backticked token** after the label as the slug and the **second, if present**, as the CUID:
 
 ```
-- **Workspace**: `syntrofi`
-- **Workspace**: `syntrofi` (`cmk01wbrb000arzxzj8zy4czg`)
-- **Workspace**: `syntrofi` (CUID `cmk01wbrb000arzxzj8zy4czg`)
+- **Workspace**: `acme`
+- **Workspace**: `acme` (`cm0000000000000000000acme`)
+- **Workspace**: `acme` (CUID `cm0000000000000000000acme`)
 ```
 
 Read **Workspace**, **Product**, and **Default feature** (skip the feature when the line says `none` or `_(none…)_`). Prefer the CUID over the slug when both are present — it survives renames and drops the need for `--workspace`.
@@ -77,6 +77,8 @@ git rev-parse --short HEAD && git branch --show-current
 ```
 
 ### 4. Write the title and body
+
+Write both with `/ste`. Copy the failing output exactly.
 
 The title is **symptom-first**, not a fix instruction — `<what breaks> when <condition>`, around 70 characters. "Ticket list returns 500 when the product slug has a trailing space", not "Fix ticket list".
 

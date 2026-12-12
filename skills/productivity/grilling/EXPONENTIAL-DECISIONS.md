@@ -55,8 +55,8 @@ A decision has three parts: a **name**, a **statement** and a **body**. The read
 
 | | Name |
 |---|---|
-| Bad | Location rules |
-| Good | Text place beats Dataminr location |
+| Bad | Address rules |
+| Good | Delivery address beats billing address |
 
 ### Statement
 
@@ -68,15 +68,15 @@ The statement is one sentence, two at most. It says what changes for the product
 
 | | Statement |
 |---|---|
-| Bad | On locator failure a Dataminr signal drains on its Dataminr point, and a later replay locates it again |
-| Good | If CLEAR cannot read the place from the alert text, it publishes the alert at the location Dataminr sent, without delay, and places it again later. |
+| Bad | On quote failure an order drains on its fallback rate, and a later replay re-quotes it |
+| Good | If the shop cannot get a price from the courier, it takes the order at the standard delivery price, and never asks the customer for more later. |
 
 ### Where the name goes
 
 Decisions in Exponential have no `title` field yet (ticket `shy.brook` adds it). Until then, write `--statement` as **"Name: sentence"**. The limit is 500 characters.
 
 ```text
-If reading fails, publish anyway: if CLEAR cannot read the place from the alert text, it publishes the alert at the location Dataminr sent, without delay, and places it again later.
+If pricing fails, sell anyway: if the shop cannot get a price from the courier, it takes the order at the standard delivery price, and never asks the customer for more later.
 ```
 
 When `exponential decisions create --help` lists `--title`, put the name in `--title` and only the sentence in `--statement`.
@@ -86,7 +86,7 @@ When `exponential decisions create --help` lists `--title`, put the name in `--t
 Some decisions have no effect that a user can see. The name and statement still give the consequence in plain words:
 
 ```text
-One shared set of location rules: the rules are written once and both pipelines share them.
+One shared set of address rules: the rules are written once, and the web shop and the app share them.
 ```
 
 ### Body
@@ -164,7 +164,7 @@ Sort the reply into one of these:
 
 Rules:
 
-- Only record decisions the developer makes **in this conversation**. A reported decision ("Andi decided X") stays OPEN, with a note saying who reportedly decided it.
+- Only record decisions the developer makes **in this conversation**. A reported decision ("Sam decided X") stays OPEN, with a note saying who reportedly decided it.
 - Never record your own recommendation as decided without the developer's reply.
 
 ## When a decision also gets an ADR
@@ -187,8 +187,8 @@ When shared understanding is reached:
 
    | D-number | Statement | Recorded outcome | Status to set |
    |---|---|---|---|
-   | D-0006 | **If reading fails, publish anyway:** if CLEAR cannot read the place from the alert text, it publishes the alert at the location Dataminr sent, without delay, and places it again later. | "yes" | Accepted |
-   | D-0007 | Which countries get the new location rules first? | (hedged) | Open |
+   | D-0006 | **If pricing fails, sell anyway:** if the shop cannot get a price from the courier, it takes the order at the standard delivery price, and never asks the customer for more later. | "yes" | Accepted |
+   | D-0007 | Which countries get the new address rules first? | (hedged) | Open |
 
    The Statement column shows the name and the plain statement, as recorded.
 

@@ -129,6 +129,8 @@ gh pr view --json url,body,isDraft,baseRefName 2>/dev/null
   <one-line capture of the user's intent if known from the conversation; otherwise omit this section>
   ````
 
+- **Write the body with `/ste`**, and run its `check_terms.py` on the body before you post it. Fix or accept each result. Exit code 2 means the check could not run: say so in the report, and continue.
+
 - **Follow the repo's PR template.** `gh pr create --body` skips the template, so apply it yourself. Look for it on the base branch at `.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `docs/pull_request_template.md` or `pull_request_template.md` (any case).
   - If it exists, the body keeps every `##` heading of the template, in the template's order. Put the sections above into the template's matching headings; add any heading the template lacks after them.
   - Fill every section. Read the HTML comments in the template: they say what a section needs and which sections CI checks.

@@ -1,6 +1,6 @@
 # Engineering
 
-Skills I use daily for code work.
+Skills for daily code work.
 
 ## User-invoked
 
@@ -10,13 +10,13 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[grill-with-docs](./grill-with-docs/SKILL.md)** — Grilling session that also builds your project's domain model, sharpening terminology and updating `CONTEXT.md` and ADRs inline.
 - **[triage](./triage/SKILL.md)** — Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./improve-codebase-architecture/SKILL.md)** — Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
-- **[setup-syntro-skills](./setup-syntro-skills/SKILL.md)** — Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo.
+- **[setup-expo-skills](./setup-expo-skills/SKILL.md)** — Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo.
 - **[to-prd](./to-prd/SKILL.md)** — Turn the current conversation into the human PRD: a page linked to a Feature in Exponential, with EARS requirements as native rows.
 - **[to-robo-prd](./to-robo-prd/SKILL.md)** — Append the Agent PRD (implementation detail, scope map, tracer bullets) to the bottom of a feature's PRD page.
 - **[to-tickets](./to-tickets/SKILL.md)** — Turn a feature's Agent PRD into few tickets (default one per scope) with the vertical-slice steps as ordered actions.
 - **[implement](./implement/SKILL.md)** — Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
 - **[interrogate](./interrogate/SKILL.md)** — Adversarial review of a diff or design: several sub-agents try to break it, and only findings a rerun proves survive. Reports, never fixes. Ported from pstack.
-- **[correct](./correct/SKILL.md)** — Find the mistakes agents keep repeating in this repo and make each impossible — architecture first, then types, then a lint whose error names the fix, then a test, docs last. Ported from pstack.
+- **[correct](./correct/SKILL.md)** — Make the mistakes agents repeat in this repo impossible — architecture first, then types, then a lint whose error names the fix, then a test, docs last. Sweeps the repo, or turns one correction into a check now; freezes old violations with a ratchet. Ported from pstack.
 - **[reflect](./reflect/SKILL.md)** — Mine this conversation for durable learnings and route each to a concrete edit on a skill the session used; nothing is edited before you approve. Ported from pstack.
 - **[session-retro](./session-retro/SKILL.md)** — Retrospective on a hard coding session: suggests fixes to the agent's environment (navigation pointers, checks, coding standards, tool economy, information access), most severe first. Proposes only. Upstream's `retro`, renamed.
 - **[wayfinder](./wayfinder/SKILL.md)** — Plan a huge chunk of work — more than one agent session can hold — as a shared map of decision tickets on the issue tracker, resolved one at a time until the way to the destination is clear.
