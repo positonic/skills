@@ -68,8 +68,8 @@ Rules 5 to 15 do not apply to text you copy: quotes, logs, code, commands, and E
 
 2. Read the draft as the cold reader. For a PRD, a page, a report or a set of tickets, give it to a sub-agent instead, because you cannot forget what you know. Send one sub-agent the text only, with no background, and ask:
 
-   > You have only this text. (1) What is the main point? (2) What must the reader do? (3) Which words or steps can you not understand from the text alone?
+   > You have only this text. (1) What is the main point? (2) What must the reader do first, and what does done look like? (3) What stops you from starting: words, steps or facts that are missing, unclear or contradictory?
 
-   If an answer is wrong, or the third list is not empty, fix the text. One round is enough.
+   If an answer is wrong, fix the text. For each item in the third list, find the answer in the code, the PR or the ticket, and write it in. If nobody recorded the answer, put the question under **Open questions**: a gap that the reader can see is safe, and an invented answer is not. One round is enough.
 
-The text is done when you have decided on each result of the script and the cold reader's answers are correct.
+The text is done when you have decided on each result of the script the cold reader's answers are correct, and each gap is closed or listed.
