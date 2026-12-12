@@ -72,4 +72,4 @@ Rules 5 to 15 do not apply to text you copy: quotes, logs, code, commands, and E
 
    If an answer is wrong, fix the text. For each item in the third list, find the answer in the code, the PR or the ticket, and write it in. If nobody recorded the answer, put the question under **Open questions**: a gap that the reader can see is safe, and an invented answer is not. One round is enough.
 
-The text is done when you have decided on each result of the script the cold reader's answers are correct, and each gap is closed or listed.
+The text is done when you have decided on each result of the script, the cold reader's answers are correct, and each gap is closed or listed.
