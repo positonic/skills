@@ -236,3 +236,4 @@ General workflow tools, not code-specific.
 **Model-invoked**
 
 - **[grilling](./skills/productivity/grilling/SKILL.md)** — Interview the user relentlessly about a plan, decision, or idea until every branch of the decision tree is resolved. The reusable loop behind `grill-me` and `grill-with-docs`.
+- **[ste](./skills/productivity/ste/SKILL.md)** — The writing standard for text that other people read, based on ASD-STE100 Simplified Technical English: point first, one word for one meaning, short active sentences. Uses the repo's terms file, checks the draft with a script, and tests it on a reader with no context. Every skill that writes a ticket, PR body, PRD or report uses it.
