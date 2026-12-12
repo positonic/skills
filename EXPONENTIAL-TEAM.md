@@ -1,6 +1,6 @@
 # Skills For The Exponential Team
 
-**This is the canonical doc for how we work with agent skills.** Read it end-to-end once; afterwards it's a reference. If anything here disagrees with another doc (including the upstream `README.md` or the vendored `docs/` pages), this doc wins — fix the other one.
+**This is the canonical doc for how we work with agent skills.** Read it end-to-end once; afterwards it's a reference. If anything here disagrees with another doc (including the public `README.md` or the vendored `docs/` pages), this doc wins — fix the other one.
 
 This is our fork of [mattpocock/skills](https://github.com/mattpocock/skills), rebuilt around [Exponential](https://www.exponential.im) as the tracker: two-zone PRDs, one-ticket-per-scope backlogs, and a git lifecycle that drives ticket status automatically.
 
@@ -100,7 +100,7 @@ Three install modes — pick one. The difference matters; see the comparison tab
 **Mode A — the team standard (clone + symlink, user-global):**
 
 ```bash
-git clone git@github.com:positonic/skills.git ~/code/skills
+git clone git@github.com:exponential-im/skills.git ~/code/skills
 ~/code/skills/scripts/link-skills.sh
 ```
 
@@ -117,7 +117,7 @@ Because the links point at your working tree, this is also the contributor mode:
 In a terminal:
 
 ```bash
-claude plugin marketplace add positonic/skills
+claude plugin marketplace add exponential-im/skills
 claude plugin install syntro-skills@syntrofi
 ```
 
@@ -127,7 +127,7 @@ claude plugin install syntro-skills@syntrofi
 
 ```bash
 cd <your-repo>
-npx skills@latest add positonic/skills
+npx skills@latest add exponential-im/skills
 ```
 
 A picker appears. Always include `setup-syntro-skills`; include the rest based on taste. Note: re-run after each release, and delete stale copies yourself when skills are renamed.
@@ -284,7 +284,7 @@ You need a Mode A install (clone + symlinks) — your edits take effect in the n
 
 4. **If you're promoting a skill** to `engineering/` or `productivity/`, the repo's `CLAUDE.md` requires updating: the top-level `README.md`, the bucket's `README.md`, and `.claude-plugin/plugin.json`. Drafts in `in-progress/` must **not** appear in any of those. Run `claude plugin validate . --strict` after touching the manifests.
 
-5. **Open a PR** against `main` on `positonic/skills`. Don't push directly to `main` — others install from it. If your PR adds/renames a skill, bump the plugin version (`plugin.json` + `package.json`, kept in sync) so plugin-mode users get the update.
+5. **Open a PR** against `main` on `exponential-im/skills`. Don't push directly to `main` — others install from it. If your PR adds/renames a skill, bump the plugin version (`plugin.json` + `package.json`, kept in sync) so plugin-mode users get the update.
 
 6. **After merge**, announce it; teammates upgrade with `scripts/upgrade.sh`.
 
@@ -304,4 +304,4 @@ You need a Mode A install (clone + symlinks) — your edits take effect in the n
 
 ## Credits & upstream
 
-Forked from [mattpocock/skills](https://github.com/mattpocock/skills) — the upstream `README.md` in this repo has Matt's longer essay on *why* these skills exist (the four failure modes, the Pragmatic Programmer / DDD framings). Worth reading for the deeper rationale; not required to use the tools day-to-day. The vendored `docs/engineering/` and `docs/productivity/` pages are upstream's human docs — useful reference, but where they name `to-spec` or upstream's ticket model, translate via the table above; this doc is our canon.
+Forked from [mattpocock/skills](https://github.com/mattpocock/skills) — [Matt's README](https://github.com/mattpocock/skills#readme) has the longer essay on *why* these skills exist (the four failure modes, the Pragmatic Programmer / DDD framings). Worth reading for the deeper rationale; not required to use the tools day-to-day. The vendored `docs/engineering/` and `docs/productivity/` pages are upstream's human docs — useful reference, but where they name `to-spec` or upstream's ticket model, translate via the table above; this doc is our canon.

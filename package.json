@@ -5,7 +5,7 @@
   "description": "Syntrofi's agent skills for real engineering",
   "repository": {
     "type": "git",
-    "url": "https://github.com/positonic/skills"
+    "url": "https://github.com/exponential-im/skills"
   },
   "license": "MIT",
   "scripts": {
