@@ -9,7 +9,7 @@ Skills are organized into bucket folders under `skills/`:
 
 Every skill in `engineering/` or `productivity/` (the **promoted** buckets) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the Claude Code plugin ships exactly the promoted set). Skills in `misc/`, `personal/`, `in-progress/`, and `deprecated/` must not appear in either.
 
-The repo is also its own single-plugin Claude Code marketplace: `.claude-plugin/marketplace.json` lists the one `syntro-skills` plugin. When bumping the release version, keep `.claude-plugin/plugin.json`'s `version` in sync with `package.json`'s — Claude uses the plugin `version` to decide when installed users see an update. Run `claude plugin validate . --strict` after touching either manifest. Why a Claude plugin but not (yet) a Codex one lives in [.agents/adr/0002-ship-as-a-claude-code-plugin.md](./.agents/adr/0002-ship-as-a-claude-code-plugin.md).
+The repo is also its own single-plugin Claude Code marketplace: `.claude-plugin/marketplace.json` lists the one `expo-skills` plugin. When bumping the release version, keep `.claude-plugin/plugin.json`'s `version` in sync with `package.json`'s — Claude uses the plugin `version` to decide when installed users see an update. Run `claude plugin validate . --strict` after touching either manifest. Why a Claude plugin but not (yet) a Codex one lives in [.agents/adr/0002-ship-as-a-claude-code-plugin.md](./.agents/adr/0002-ship-as-a-claude-code-plugin.md).
 
 Each skill entry in the top-level `README.md` must link the skill name to its `SKILL.md`.
 
@@ -27,11 +27,15 @@ To (re)link every skill into the local harness skill directories (`~/.claude/ski
 
 This fork keeps its own planning-suite names: `/to-prd` (two-zone PRD pages), `/to-robo-prd`, and `/to-tickets` (Exponential, one ticket per scope with ordered actions). Upstream's `to-spec` and its tracker-agnostic `to-tickets` are superseded by these — when syncing upstream, resolve collisions on those paths in this fork's favour and port content improvements instead.
 
-Upstream's `setup-matt-pocock-skills` is renamed **`setup-syntro-skills`** here (same behaviour, Exponential-aware). When syncing upstream, apply upstream's changes to that skill onto `skills/engineering/setup-syntro-skills/` and re-run the rename substitution on any new references.
+Upstream's `setup-matt-pocock-skills` is renamed **`setup-expo-skills`** here (same behaviour, Exponential-aware). When syncing upstream, apply upstream's changes to that skill onto `skills/engineering/setup-expo-skills/` and re-run the rename substitution on any new references.
 
 Upstream's `retro` is renamed **`session-retro`** here, because gstack installs its own `/retro` into `~/.claude/skills` and `scripts/link-skills.sh` deletes any real folder with the same name. When syncing upstream, apply upstream's changes to `skills/engineering/retro/` onto `skills/engineering/session-retro/` and `docs/engineering/retro.md` onto `docs/engineering/session-retro.md`. It loads `writing-great-skills` until this fork takes upstream's rename to `writing-for-agents`.
 
 The `docs/engineering/` and `docs/productivity/` pages are vendored from upstream and may reference upstream skill names (`to-spec`, the tracker-agnostic `to-tickets`); don't treat them as this fork's canon — `EXPONENTIAL-TEAM.md` is the team-facing guide. Fork-specific skills don't have docs pages.
+
+## Keep it general
+
+These skills are public and any team can install them. Do not put a team's names, tickets, data or terms in them. Use made-up examples from an online shop. A team's own content goes in its own repo, under `docs/agents/`, where the skills read it. `scripts/check_private_names.py` fails in CI when a listed name comes back. To add a name, run it with `--add <name>`: the list holds only hashes, so the names are not public.
 
 ## Agent skills
 

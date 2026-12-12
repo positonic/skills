@@ -78,7 +78,7 @@ Matt's canonical chain is `grill-with-docs → to-spec → to-tickets → implem
 | `to-tickets` | `/to-tickets` (ours) | He cuts many thin tickets; we cut **one ticket per scope** with the slices as ordered actions — fewer PRs, a backlog humans can read. |
 | `implement` | `/start-ticket` → `/implement` → `/ship-ticket` | Same build skill, bracketed by the Exponential ticket lifecycle. His flow ends at commit; ours continues to `QA` → merge → auto-`DONE`. |
 | `code-review` | `/code-review` | Identical (it also runs inside `/implement` before each commit). |
-| `setup-matt-pocock-skills` | `/setup-syntro-skills` | Renamed; same job, Exponential-aware. |
+| `setup-matt-pocock-skills` | `/setup-expo-skills` | Renamed; same job, Exponential-aware. |
 
 ## One-time setup
 
@@ -118,10 +118,19 @@ In a terminal:
 
 ```bash
 claude plugin marketplace add exponential-im/skills
-claude plugin install syntro-skills@syntrofi
+claude plugin install expo-skills@exponential
 ```
 
 (Or the `/plugin` slash commands in a `claude` CLI session, or the **Manage Plugins** UI in the VSCode extension.) One-time; when we bump the plugin version on `main`, your install updates itself. Ships only the promoted skill set — no in-progress drafts. Don't combine with Mode A — you'd get every skill twice.
+
+If you installed the plugin under its old name, `syntro-skills`, it gets no more updates. Replace it once:
+
+```bash
+claude plugin uninstall syntro-skills@syntrofi
+claude plugin marketplace remove syntrofi
+claude plugin marketplace add exponential-im/skills
+claude plugin install expo-skills@exponential
+```
 
 **Mode C — per-project copies (cherry-picking a subset):**
 
@@ -130,14 +139,14 @@ cd <your-repo>
 npx skills@latest add exponential-im/skills
 ```
 
-A picker appears. Always include `setup-syntro-skills`; include the rest based on taste. Note: re-run after each release, and delete stale copies yourself when skills are renamed.
+A picker appears. Always include `setup-expo-skills`; include the rest based on taste. Note: re-run after each release, and delete stale copies yourself when skills are renamed.
 
 ### 3. Run setup in each repo
 
 In a fresh Claude Code session opened in the target repo:
 
 ```
-/setup-syntro-skills
+/setup-expo-skills
 ```
 
 It probes for the Exponential CLI and proposes Exponential as the tracker, asks which workspace + product this repo maps to, and writes:
@@ -186,7 +195,7 @@ Without any of this, tickets stay in `QA` after `/ship-ticket` — run `/cleanup
 
 ## The Ticket lifecycle, at a glance
 
-Once `/setup-syntro-skills` and `/setup-merge-hook` are wired, every state transition is driven by a skill or the merge event — no manual status updates needed.
+Once `/setup-expo-skills` and `/setup-merge-hook` are wired, every state transition is driven by a skill or the merge event — no manual status updates needed.
 
 | Action | Ticket status |
 |---|---|
@@ -290,13 +299,13 @@ You need a Mode A install (clone + symlinks) — your edits take effect in the n
 
 ### How do we sync with upstream (mattpocock/skills)?
 
-`git fetch upstream && git merge upstream/main` on a branch, then resolve by the policy in `CLAUDE.md` ("Fork conventions"): our planning-suite names win on collisions (`to-prd`, `to-robo-prd`, `to-tickets`, `setup-syntro-skills`); upstream's craft content is adopted and adapted. Port improvements into our versions rather than taking upstream's files.
+`git fetch upstream && git merge upstream/main` on a branch, then resolve by the policy in `CLAUDE.md` ("Fork conventions"): our planning-suite names win on collisions (`to-prd`, `to-robo-prd`, `to-tickets`, `setup-expo-skills`); upstream's craft content is adopted and adapted. Port improvements into our versions rather than taking upstream's files.
 
 ## Tips and gotchas
 
 - **Upgrading is always** `~/code/skills/scripts/upgrade.sh` (Mode A). It pulls, re-links, and prunes stale symlinks from renames.
 - **New skills appear in your *next* session** — the slash-command list is loaded at session start.
-- **`/setup-syntro-skills` is per-repo.** Run it once per repo. Re-run if you switch trackers or want to start clean.
+- **`/setup-expo-skills` is per-repo.** Run it once per repo. Re-run if you switch trackers or want to start clean.
 - **You can hand-edit `docs/agents/*.md` after setup.** The other skills read these files; edits stick.
 - **Triage roles use Exponential ticket statuses directly** — no labels, no body markers. Each role maps to a unique `ticket.status` so `/triage` can route on a single `--status` filter.
 - **The `exponential` CLI must be on `$PATH` and authed** for any of the publish/read skills to work. If they fail with auth errors, run `exponential auth login` again.

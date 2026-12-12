@@ -74,7 +74,7 @@ with **the rubric's Pillar, Repo and Topic tables pasted verbatim**. Every judge
 read the **body**, not only the title, and write `<scratch>/judged<n>.json`:
 
 ```json
-{"<ticket id>": {"add": ["Reliability", "clear-api"], "no_repo": false, "human": null}}
+{"<ticket id>": {"add": ["Reliability", "shop-api"], "no_repo": false, "human": null}}
 ```
 
 - `add`: labels by name or id, from the rubric only.
