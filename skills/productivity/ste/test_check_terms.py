@@ -10,23 +10,23 @@ import check_terms as ct
 TERMS = """
 | Term | In one line | Avoid | Note |
 |---|---|---|---|
-| **Signal** | One raw input | report, post (for a Signal) | x |
-| **Event** | One occurrence | incident (for an Event, always), cluster | x |
-| **Alert** | A notification | — | x |
+| **Order** | One purchase | report, post (for a Order) | x |
+| **Parcel** | One box that we send | incident (for a Parcel, always), cluster | x |
+| **Refund** | Money that we return | — | x |
 
 | Write | For | Do not write |
 |---|---|---|
-| **Pillar** | A work area | squad |
+| **Team** | A work area | squad |
 """
 
 
 class ParseTerms(unittest.TestCase):
     def test_reads_only_the_avoid_column(self):
         self.assertEqual(ct.parse_terms(TERMS), [
-            ("report", "Signal", ""),
-            ("post", "Signal", "for a Signal"),
-            ("incident", "Event", "for an Event, always"),
-            ("cluster", "Event", ""),
+            ("report", "Order", ""),
+            ("post", "Order", "for a Order"),
+            ("incident", "Parcel", "for a Parcel, always"),
+            ("cluster", "Parcel", ""),
         ])
 
 
@@ -84,10 +84,10 @@ class Main(unittest.TestCase):
     def test_follows_the_pointer(self):
         code, out = self.run_main("- **Terms file**: `terms.md` (master copy)")
         self.assertEqual(code, 1)
-        self.assertIn('"cluster" -> use "Event"', out)
+        self.assertIn('"cluster" -> use "Parcel"', out)
 
     def test_clean_draft(self):
-        self.assertEqual(self.run_main("- **Terms file**: `terms.md`", "An Event.")[0], 0)
+        self.assertEqual(self.run_main("- **Terms file**: `terms.md`", "A Parcel.")[0], 0)
 
     def test_says_so_when_there_is_no_terms_file(self):
         code, out = self.run_main("# Domain")

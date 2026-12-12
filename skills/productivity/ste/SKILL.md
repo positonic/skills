@@ -64,7 +64,7 @@ Rules 5 to 15 do not apply to text you copy: quotes, logs, code, commands, and E
    python3 -I <skill-dir>/check_terms.py <draft.md> --repo <repo-root>
    ```
 
-   It lists words in the terms file's **Avoid** column, and sentences over 25 words. It cannot know what you mean, so decide on each result. "Report" is wrong for a Signal and right for a weekly report. Split each long sentence, or keep it if a split makes it less clear.
+   It lists words in the terms file's **Avoid** column, and sentences over 25 words. It cannot know what you mean, so decide on each result. "Ticket" can be wrong for a customer request and right for a train ticket. Split each long sentence, or keep it if a split makes it less clear.
 
 2. Read the draft as the cold reader. For a PRD, a page, a report or a set of tickets, give it to a sub-agent instead, because you cannot forget what you know. Send one sub-agent the text only, with no background, and ask:
 

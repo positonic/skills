@@ -36,12 +36,12 @@ npx skills@latest add exponential-im/skills
 
 ```bash
 claude plugin marketplace add exponential-im/skills
-claude plugin install syntro-skills@syntrofi
+claude plugin install expo-skills@exponential
 ```
 
 Use one way, not both. With both, you get each skill twice.
 
-Then run `/setup-syntro-skills` once in each repo. It asks where your tickets live and where your docs go. If you choose the skills one by one, include this one.
+Then run `/setup-expo-skills` once in each repo. It asks where your tickets live, where your docs go, and if your team has a list of agreed terms. If you choose the skills one by one, include this one.
 
 ## What you need
 
@@ -75,7 +75,7 @@ Skills for daily code work.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)** — Grilling session that also builds your project's domain model, sharpening terminology and updating `CONTEXT.md` and ADRs inline.
 - **[triage](./skills/engineering/triage/SKILL.md)** — Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)** — Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
-- **[setup-syntro-skills](./skills/engineering/setup-syntro-skills/SKILL.md)** — Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
+- **[setup-expo-skills](./skills/engineering/setup-expo-skills/SKILL.md)** — Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
 - **[to-prd](./skills/engineering/to-prd/SKILL.md)** — Turn the current conversation into the human PRD: a page linked to a Feature in Exponential, with EARS requirements as native rows. No interview — just synthesizes what you've already discussed.
 - **[to-robo-prd](./skills/engineering/to-robo-prd/SKILL.md)** — Append the Agent PRD (implementation detail, scope map, tracer bullets) to the bottom of a feature's PRD page.
 - **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** — Turn a feature's Agent PRD into few tickets (default one per scope) with the vertical-slice steps as ordered actions.
