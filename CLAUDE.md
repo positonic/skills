@@ -23,7 +23,7 @@ Every `SKILL.md` is either user-invoked (`disable-model-invocation: true` plus `
 
 To (re)link every skill into the local harness skill directories (`~/.claude/skills`, `~/.agents/skills`), run `scripts/link-skills.sh`. Each entry is a symlink into this repo, so a `git pull` keeps installed skills current; re-run the script after adding, removing, or renaming a skill.
 
-## Fork conventions (positonic/skills)
+## Fork conventions (exponential-im/skills)
 
 This fork keeps its own planning-suite names: `/to-prd` (two-zone PRD pages), `/to-robo-prd`, and `/to-tickets` (Exponential, one ticket per scope with ordered actions). Upstream's `to-spec` and its tracker-agnostic `to-tickets` are superseded by these — when syncing upstream, resolve collisions on those paths in this fork's favour and port content improvements instead.
 
