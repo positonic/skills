@@ -1,5 +1,25 @@
 # mattpocock-skills
 
+## 3.0.0
+
+### Major Changes
+
+- [#36](https://github.com/exponential-im/skills/pull/36) [`40de910`](https://github.com/exponential-im/skills/commit/40de9103d6aba3f7bd57611f67c9aa635884bba3) Thanks [@positonic](https://github.com/positonic)! - **Breaking: new names.** The setup command is now `/setup-expo-skills` (was `/setup-syntro-skills`). The plugin is now `expo-skills@exponential` (was `syntro-skills@syntrofi`). Plugin users must install it again: see "Mode B" in `EXPONENTIAL-TEAM.md`. Users with a clone run `scripts/upgrade.sh`.
+
+  `/setup-expo-skills` now asks if the team has a terms file, and `/ste` reads it. The examples in `/estimate-points`, `/label-tickets`, `/ste` and the grilling decisions are now about a made-up online shop. The default estimation anchors changed, so a team that wants its own scale puts it in `docs/agents/estimation.md`.
+
+### Minor Changes
+
+- [#33](https://github.com/exponential-im/skills/pull/33) [`da1626a`](https://github.com/exponential-im/skills/commit/da1626aa2935eee91d25aa5aa0289d288490a2d1) Thanks [@positonic](https://github.com/positonic)! - `/correct` has a one-correction mode. Give it the mistake (`/correct <the correction>`), or run it right after you corrected an agent, and it turns that one mistake into a check in the same session, without a sweep. It also says how to freeze old violations with a ratchet: count with the linter or the AST, commit a baseline, fail CI when a count goes up, and lower the baseline in the same change that removes a violation. Two new rules: put hooks and checks in the repo and in CI, not on one laptop; and delete comments that justify a shortcut.
+
+- [#28](https://github.com/exponential-im/skills/pull/28) [`4bbe82f`](https://github.com/exponential-im/skills/commit/4bbe82f3c32c4f814f3431d5d211281b257a5340) Thanks [@positonic](https://github.com/positonic)! - New `/session-retro` skill, ported from upstream's `retro`. Run it after a session that was harder than it should have been. It reads the session's record and proposes fixes to the agent's environment, most severe first: a navigation pointer, an automated check, a coding standard for `/code-review`, a cheaper tool, wider read access, or a shorter `AGENTS.md`. It proposes only. It hands skill edits to `/reflect` and repeated mechanical mistakes to `/correct`. It is renamed so it does not clash with gstack's `/retro`.
+
+- [#34](https://github.com/exponential-im/skills/pull/34) [`a318e9f`](https://github.com/exponential-im/skills/commit/a318e9fa7bbe7e8fe4312997b508fa6c4407d0c5) Thanks [@positonic](https://github.com/positonic)! - New skill `/ste`: one writing standard for tickets, PR bodies, PRDs, pages and reports, based on ASD-STE100 Simplified Technical English. It reads the team's terms from the `**Terms file**` line in `docs/agents/domain.md`. Its script `check_terms.py` lists words to avoid and sentences over 25 words. `/to-prd`, `/to-robo-prd`, `/to-tickets`, `/to-expo`, `/to-bug`, `/code-review`, `/ship-ticket` and `/ship-this` now write with it.
+
+### Patch Changes
+
+- [#35](https://github.com/exponential-im/skills/pull/35) [`a8007a3`](https://github.com/exponential-im/skills/commit/a8007a3e809a2378ae2df6b9613bf06bd1300c7d) Thanks [@positonic](https://github.com/positonic)! - The repo moved from `positonic/skills` to `exponential-im/skills`, and has its own README. Old links and clones still work through a redirect.
+
 ## 2.3.0
 
 ### Minor Changes
