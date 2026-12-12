@@ -83,6 +83,8 @@ Iterate until approved.
 
 ### 4. Publish
 
+Write each title, body and action with `/ste` before you create the ticket.
+
 In dependency order (blockers first):
 
 ```bash

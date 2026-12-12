@@ -115,6 +115,8 @@ Iterate until the user approves the breakdown.
 
 ### 6. Publish the tickets
 
+Write each title and body with `/ste` before you create the ticket.
+
 Publish in **dependency order** (blockers first) so you can wire `--by <blocker-id>` to real CUIDs. Use `--json` on every `create` and capture `.id` from the response — that is the CUID you'll reference for dependencies and links.
 
 For each approved slice:

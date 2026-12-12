@@ -78,6 +78,8 @@ git rev-parse --short HEAD && git branch --show-current
 
 ### 4. Write the title and body
 
+Write both with `/ste`. Copy the failing output exactly.
+
 The title is **symptom-first**, not a fix instruction — `<what breaks> when <condition>`, around 70 characters. "Ticket list returns 500 when the product slug has a trailing space", not "Fix ticket list".
 
 <ticket-template>

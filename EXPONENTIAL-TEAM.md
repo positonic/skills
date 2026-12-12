@@ -64,6 +64,7 @@ Work one ticket at a time, in dependency order, each in a **fresh session** (pas
 | A small diff that could break something outside itself | `/blast-radius` — finds the one fact it's safe because of and proves it by running real code |
 | You keep correcting agents for the same mistake | `/correct` — makes each repeated mistake impossible at the highest level that works, and keeps the rule table |
 | A long session just ended and you learned things | `/reflect` — routes durable lessons to edits on the skills the session used; edits nothing until you approve |
+| A ticket, page or report that is hard to read | `/ste` — rewrites it in short, plain sentences with the team's terms, then tests it on a reader with no context |
 | Lost? | `/ask-matt` — describe your situation; it names the skill |
 
 ### If you know upstream's flow
